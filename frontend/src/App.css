@@ -133,3 +133,43 @@ footer {
   padding: 22px;
   margin-top: 30px;
 }
+
+.add-recipe {
+  text-align: center;
+  padding: 30px 20px;
+}
+
+.add-recipe h2 {
+  color: #315c45;
+  margin-bottom: 20px;
+}
+
+.add-recipe input,
+.add-recipe textarea {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  padding: 12px;
+  margin: 12px auto;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+.add-recipe textarea {
+  min-height: 100px;
+}
+
+.add-recipe button {
+  background-color: #315c45;
+  color: white;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.add-recipe button:hover {
+  background-color: #244532;
+}

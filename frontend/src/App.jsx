@@ -4,15 +4,42 @@ import './App.css'
 
 function App() {
   const [searchTerm, setSearchTerm] = useState('')
-  const recipes = [
+  const [showAddForm, setShowAddForm] = useState(false)
+  const [recipeList, setRecipeList] = useState([
     { name: 'Masala Dosa', description: 'A crispy South Indian breakfast favourite.' },
     { name: 'Veg Fried Rice', description: 'A simple and delicious rice dish.' },
     { name: 'Chocolate Cake', description: 'A sweet treat for chocolate lovers.' }
-  ]
+  ])
+  const [newRecipeName, setNewRecipeName] = useState('')
+  const [newIngredients, setNewIngredients] = useState('')
+  const [newInstructions, setNewInstructions] = useState('')
+  const recipes = recipeList
 
   const filteredRecipes = recipes.filter((recipe) =>
     recipe.name.toLowerCase().includes(searchTerm.toLowerCase())
   )
+  const handleAddRecipe = () => {
+    if (
+      newRecipeName.trim() === '' ||
+      newIngredients.trim() === '' ||
+      newInstructions.trim() === ''
+    ) {
+      alert('Please fill in all fields!')
+      return
+    }
+
+    const newRecipe = {
+      name: newRecipeName,
+      description: `Ingredients: ${newIngredients}. Instructions: ${newInstructions}`
+    }
+
+    setRecipeList([...recipeList, newRecipe])
+
+    setNewRecipeName('')
+    setNewIngredients('')
+    setNewInstructions('')
+    setShowAddForm(false)
+  }
   return (
     <div>
       <nav>
@@ -20,7 +47,7 @@ function App() {
         <div>
           <a href="#">Home</a>
           <a href="#">Explore</a>
-          <a href="#">Add Recipe</a>
+          <a href="#" onClick={() => setShowAddForm(true)}>Add Recipe</a>
         </div>
       </nav>
 
@@ -35,6 +62,28 @@ function App() {
         />
         <button>Search</button>
       </section>
+      {showAddForm && (
+        <section className="add-recipe">
+          <h2>Add a New Recipe</h2>
+          <input
+            type="text"
+            placeholder="Enter recipe name"
+            value={newRecipeName}
+            onChange={(e) => setNewRecipeName(e.target.value)}
+          />
+          <textarea
+            placeholder="Enter ingredients"
+            value={newIngredients}
+            onChange={(e) => setNewIngredients(e.target.value)}
+          />
+          <textarea
+            placeholder="Enter cooking instructions"
+            value={newInstructions}
+            onChange={(e) => setNewInstructions(e.target.value)}
+          />
+          <button onClick={handleAddRecipe}>Add Recipe</button>
+        </section>
+      )}
 
       <section className="recipes">
         <h2>Popular Recipes</h2>
