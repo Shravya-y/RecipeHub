@@ -88,21 +88,31 @@ nav a:hover {
 .recipe-card {
   display: inline-block;
   background-color: white;
-  width: 250px;
+  width: 280px;
   padding: 30px 20px;
-  margin: 12px;
-  border-radius: 12px;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+  margin: 15px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.10);
+  transition: transform 0.3s ease;
+}
+
+.recipe-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
 }
 
 .recipe-card h3 {
   color: #315c45;
   margin-bottom: 15px;
+  font-size: 21px;
+  font-weight: bold;
 }
 
 .recipe-card p {
   color: #666;
-  line-height: 1.5;
+  line-height: 1.7;
+  font-size: 15px;
+  margin-bottom: 15px;
 }
 
 @media (max-width: 600px) {
@@ -168,8 +178,23 @@ footer {
   border-radius: 6px;
   cursor: pointer;
   font-size: 16px;
+  margin: 8px 6px;
 }
 
 .add-recipe button:hover {
+  background-color: #244532;
+}
+
+.recipe-card button {
+  margin: 12px 5px 0;
+  padding: 9px 18px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  background-color: #315c45;
+  color: white;
+}
+
+.recipe-card button:hover {
   background-color: #244532;
 }

@@ -5,6 +5,9 @@ import './App.css'
 function App() {
   const [searchTerm, setSearchTerm] = useState('')
   const [showAddForm, setShowAddForm] = useState(false)
+  const [editingRecipe, setEditingRecipe] = useState(null)
+  const [editRecipeName, setEditRecipeName] = useState('')
+  const [editRecipeDescription, setEditRecipeDescription] = useState('')
   const [recipeList, setRecipeList] = useState([
     { name: 'Masala Dosa', description: 'A crispy South Indian breakfast favourite.' },
     { name: 'Veg Fried Rice', description: 'A simple and delicious rice dish.' },
@@ -39,6 +42,34 @@ function App() {
     setNewIngredients('')
     setNewInstructions('')
     setShowAddForm(false)
+  }
+  const handleEditRecipe = () => {
+    if (
+      editRecipeName.trim() === '' ||
+      editRecipeDescription.trim() === ''
+    ) {
+      alert('Please fill in all fields!')
+      return
+    }
+
+    setRecipeList(recipeList.map((recipe) =>
+      recipe === editingRecipe
+        ? {
+          ...recipe,
+          name: editRecipeName,
+          description: editRecipeDescription
+        }
+        : recipe
+    ))
+
+    setEditingRecipe(null)
+  }
+  const handleDeleteRecipe = (recipeToDelete) => {
+    const updatedRecipes = recipeList.filter(
+      (recipe) => recipe !== recipeToDelete
+    )
+
+    setRecipeList(updatedRecipes)
   }
   return (
     <div>
@@ -84,6 +115,28 @@ function App() {
           <button onClick={handleAddRecipe}>Add Recipe</button>
         </section>
       )}
+      {editingRecipe && (
+        <section className="add-recipe">
+          <h2>Edit Recipe</h2>
+
+          <input
+            type="text"
+            placeholder="Enter recipe name"
+            value={editRecipeName}
+            onChange={(e) => setEditRecipeName(e.target.value)}
+          />
+
+          <textarea
+            placeholder="Enter recipe description"
+            value={editRecipeDescription}
+            onChange={(e) => setEditRecipeDescription(e.target.value)}
+          />
+
+          <button onClick={handleEditRecipe}>Save Changes</button>
+
+          <button onClick={() => setEditingRecipe(null)}>Cancel</button>
+        </section>
+      )}
 
       <section className="recipes">
         <h2>Popular Recipes</h2>
@@ -93,6 +146,18 @@ function App() {
             <div className="recipe-card" key={recipe.name}>
               <h3>{recipe.name}</h3>
               <p>{recipe.description}</p>
+
+              <button onClick={() => {
+                setEditingRecipe(recipe)
+                setEditRecipeName(recipe.name)
+                setEditRecipeDescription(recipe.description)
+                setShowAddForm(false)
+              }}>
+                Edit
+              </button>
+              <button onClick={() => handleDeleteRecipe(recipe)}>
+                Delete
+              </button>
             </div>
           ))
         ) : (
