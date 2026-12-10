@@ -1,18 +1,21 @@
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import './App.css'
 
 function App() {
   const [searchTerm, setSearchTerm] = useState('')
+  useEffect(() => {
+    fetch('http://localhost:5000/api/recipes')
+      .then((response) => response.json())
+      .then((data) => setRecipeList(data))
+      .catch((error) => console.log('Error fetching recipes:', error))
+  }, [])
   const [showAddForm, setShowAddForm] = useState(false)
   const [editingRecipe, setEditingRecipe] = useState(null)
   const [editRecipeName, setEditRecipeName] = useState('')
-  const [editRecipeDescription, setEditRecipeDescription] = useState('')
-  const [recipeList, setRecipeList] = useState([
-    { name: 'Masala Dosa', description: 'A crispy South Indian breakfast favourite.' },
-    { name: 'Veg Fried Rice', description: 'A simple and delicious rice dish.' },
-    { name: 'Chocolate Cake', description: 'A sweet treat for chocolate lovers.' }
-  ])
+  const [editIngredients, setEditIngredients] = useState('')
+  const [editInstructions, setEditInstructions] = useState('')
+  const [recipeList, setRecipeList] = useState([])
   const [newRecipeName, setNewRecipeName] = useState('')
   const [newIngredients, setNewIngredients] = useState('')
   const [newInstructions, setNewInstructions] = useState('')
@@ -21,7 +24,8 @@ function App() {
   const filteredRecipes = recipes.filter((recipe) =>
     recipe.name.toLowerCase().includes(searchTerm.toLowerCase())
   )
-  const handleAddRecipe = () => {
+
+  const handleAddRecipe = async () => {
     if (
       newRecipeName.trim() === '' ||
       newIngredients.trim() === '' ||
@@ -31,38 +35,81 @@ function App() {
       return
     }
 
-    const newRecipe = {
-      name: newRecipeName,
-      description: `Ingredients: ${newIngredients}. Instructions: ${newInstructions}`
+    try {
+      const response = await fetch('http://localhost:5000/api/recipes', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          name: newRecipeName,
+          ingredients: newIngredients,
+          instructions: newInstructions
+        })
+      })
+
+      const savedRecipe = await response.json()
+
+      if (!response.ok) {
+        throw new Error(savedRecipe.message || 'Failed to add recipe')
+      }
+
+      setRecipeList([...recipeList, savedRecipe])
+
+      setNewRecipeName('')
+      setNewIngredients('')
+      setNewInstructions('')
+      setShowAddForm(false)
+
+      alert('Recipe added successfully!')
+    } catch (error) {
+      console.log('Error adding recipe:', error)
+      alert('Could not add recipe. Please try again.')
     }
-
-    setRecipeList([...recipeList, newRecipe])
-
-    setNewRecipeName('')
-    setNewIngredients('')
-    setNewInstructions('')
-    setShowAddForm(false)
   }
-  const handleEditRecipe = () => {
+
+  const handleEditRecipe = async () => {
     if (
       editRecipeName.trim() === '' ||
-      editRecipeDescription.trim() === ''
+      editIngredients.trim() === '' ||
+      editInstructions.trim() === ''
     ) {
       alert('Please fill in all fields!')
       return
     }
 
-    setRecipeList(recipeList.map((recipe) =>
-      recipe === editingRecipe
-        ? {
-          ...recipe,
-          name: editRecipeName,
-          description: editRecipeDescription
+    try {
+      const response = await fetch(
+        `http://localhost:5000/api/recipes/${editingRecipe._id}`,
+        {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            name: editRecipeName,
+            ingredients: editIngredients,
+            instructions: editInstructions
+          })
         }
-        : recipe
-    ))
+      )
 
-    setEditingRecipe(null)
+      const updatedRecipe = await response.json()
+
+      if (!response.ok) {
+        throw new Error(updatedRecipe.message || 'Failed to update recipe')
+      }
+
+      setRecipeList(recipeList.map((recipe) =>
+        recipe._id === updatedRecipe._id ? updatedRecipe : recipe
+      ))
+
+      setEditingRecipe(null)
+      alert('Recipe updated successfully!')
+    } catch (error) {
+      console.log('Error updating recipe:', error)
+      alert('Could not update recipe. Please try again.')
+    }
   }
   const handleDeleteRecipe = (recipeToDelete) => {
     const updatedRecipes = recipeList.filter(
@@ -127,9 +174,15 @@ function App() {
           />
 
           <textarea
-            placeholder="Enter recipe description"
-            value={editRecipeDescription}
-            onChange={(e) => setEditRecipeDescription(e.target.value)}
+            placeholder="Enter ingredients"
+            value={editIngredients}
+            onChange={(e) => setEditIngredients(e.target.value)}
+          />
+
+          <textarea
+            placeholder="Enter cooking instructions"
+            value={editInstructions}
+            onChange={(e) => setEditInstructions(e.target.value)}
           />
 
           <button onClick={handleEditRecipe}>Save Changes</button>
@@ -143,14 +196,16 @@ function App() {
 
         {filteredRecipes.length > 0 ? (
           filteredRecipes.map((recipe) => (
-            <div className="recipe-card" key={recipe.name}>
+            <div className="recipe-card" key={recipe._id}>
               <h3>{recipe.name}</h3>
-              <p>{recipe.description}</p>
+              <p><strong>Ingredients:</strong> {recipe.ingredients}</p>
+              <p><strong>Instructions:</strong> {recipe.instructions}</p>
 
               <button onClick={() => {
                 setEditingRecipe(recipe)
                 setEditRecipeName(recipe.name)
-                setEditRecipeDescription(recipe.description)
+                setEditIngredients(recipe.ingredients)
+                setEditInstructions(recipe.instructions)
                 setShowAddForm(false)
               }}>
                 Edit

@@ -86,10 +86,13 @@ nav a:hover {
 }
 
 .recipe-card {
-  display: inline-block;
+  display: inline-flex;
+  flex-direction: column;
+  vertical-align: top;
   background-color: white;
-  width: 280px;
-  padding: 30px 20px;
+  width: 300px;
+  height: 440px;
+  padding: 25px 20px;
   margin: 15px;
   border-radius: 15px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.10);
@@ -113,6 +116,9 @@ nav a:hover {
   line-height: 1.7;
   font-size: 15px;
   margin-bottom: 15px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
 }
 
 @media (max-width: 600px) {
