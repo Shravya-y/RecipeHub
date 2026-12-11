@@ -11,6 +11,7 @@ function App() {
       .catch((error) => console.log('Error fetching recipes:', error))
   }, [])
   const [showAddForm, setShowAddForm] = useState(false)
+  const [currentPage, setCurrentPage] = useState('home')
   const [editingRecipe, setEditingRecipe] = useState(null)
   const [editRecipeName, setEditRecipeName] = useState('')
   const [editIngredients, setEditIngredients] = useState('')
@@ -60,6 +61,7 @@ function App() {
       setNewIngredients('')
       setNewInstructions('')
       setShowAddForm(false)
+      setCurrentPage('home')
 
       alert('Recipe added successfully!')
     } catch (error) {
@@ -141,27 +143,50 @@ function App() {
   }
   return (
     <div>
+
       <nav>
         <h2>RecipeHub 🍽️</h2>
         <div>
-          <a href="#">Home</a>
-          <a href="#">Explore</a>
-          <a href="#" onClick={() => setShowAddForm(true)}>Add Recipe</a>
+          <a href="#" onClick={(e) => {
+            e.preventDefault()
+            setCurrentPage('home')
+            setShowAddForm(false)
+            setEditingRecipe(null)
+          }}>Home</a>
+
+          <a href="#" onClick={(e) => {
+            e.preventDefault()
+            setCurrentPage('explore')
+            setShowAddForm(false)
+            setEditingRecipe(null)
+          }}>Explore</a>
+
+          <a href="#" onClick={(e) => {
+            e.preventDefault()
+            setCurrentPage('add')
+            setShowAddForm(true)
+            setEditingRecipe(null)
+          }}>Add Recipe</a>
         </div>
       </nav>
 
-      <section className="hero">
-        <h1>Discover Delicious Recipes</h1>
-        <p>Find your favourite recipes and share your cooking ideas.</p>
-        <input
-          type="text"
-          placeholder="Search for recipes..."
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-        />
-        <button>Search</button>
-      </section>
-      {showAddForm && (
+
+
+      {currentPage === 'home' && (
+        <section className="hero">
+          <h1>Discover Delicious Recipes</h1>
+          <p>Find your favourite recipes and share your cooking ideas.</p>
+          <input
+            type="text"
+            placeholder="Search for recipes..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+          />
+          <button>Search</button>
+        </section>
+      )}
+
+      {currentPage === 'add' && showAddForm && (
         <section className="add-recipe">
           <h2>Add a New Recipe</h2>
           <input
@@ -183,7 +208,7 @@ function App() {
           <button onClick={handleAddRecipe}>Add Recipe</button>
         </section>
       )}
-      {editingRecipe && (
+      {currentPage === 'home' && editingRecipe && (
         <section className="add-recipe">
           <h2>Edit Recipe</h2>
 
@@ -212,34 +237,40 @@ function App() {
         </section>
       )}
 
-      <section className="recipes">
-        <h2>Popular Recipes</h2>
 
-        {filteredRecipes.length > 0 ? (
-          filteredRecipes.map((recipe) => (
-            <div className="recipe-card" key={recipe._id}>
-              <h3>{recipe.name}</h3>
-              <p><strong>Ingredients:</strong> {recipe.ingredients}</p>
-              <p><strong>Instructions:</strong> {recipe.instructions}</p>
+      {(currentPage === 'home' || currentPage === 'explore') && (
+        <section className="recipes">
+          <h2>{currentPage === 'home' ? 'Popular Recipes' : 'Explore Recipes'}</h2>
 
-              <button onClick={() => {
-                setEditingRecipe(recipe)
-                setEditRecipeName(recipe.name)
-                setEditIngredients(recipe.ingredients)
-                setEditInstructions(recipe.instructions)
-                setShowAddForm(false)
-              }}>
-                Edit
-              </button>
-              <button onClick={() => handleDeleteRecipe(recipe)}>
-                Delete
-              </button>
-            </div>
-          ))
-        ) : (
-          <p>No recipes found. Try another search!</p>
-        )}
-      </section>
+          {filteredRecipes.length > 0 ? (
+            filteredRecipes.map((recipe) => (
+              <div className="recipe-card" key={recipe._id}>
+                <h3>{recipe.name}</h3>
+                <p><strong>Ingredients:</strong> {recipe.ingredients}</p>
+                <p><strong>Instructions:</strong> {recipe.instructions}</p>
+
+                <button onClick={() => {
+                  setCurrentPage('home')
+                  setEditingRecipe(recipe)
+                  setEditRecipeName(recipe.name)
+                  setEditIngredients(recipe.ingredients)
+                  setEditInstructions(recipe.instructions)
+                  setShowAddForm(false)
+                }}>
+                  Edit
+                </button>
+
+                <button onClick={() => handleDeleteRecipe(recipe)}>
+                  Delete
+                </button>
+              </div>
+            ))
+          ) : (
+            <p>No recipes found. Try another search!</p>
+          )}
+        </section>
+      )}
+
 
       <footer>
         <p>© 2026 RecipeHub. Made with ❤️ for food lovers.</p>
