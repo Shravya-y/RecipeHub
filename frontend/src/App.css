@@ -21,6 +21,7 @@ nav {
 
 nav h2 {
   font-size: 26px;
+  color: white;
 }
 
 nav div {
@@ -32,16 +33,21 @@ nav a {
   color: white;
   text-decoration: none;
   font-size: 16px;
+  font-weight: 500;
+  padding: 8px 14px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
 }
 
 nav a:hover {
-  color: #f4d58d;
+  color: #315c45;
+  background-color: #f4d58d;
 }
 
 .hero {
   text-align: center;
-  padding: 80px 20px;
-  background-color: #f3eadb;
+  padding: 90px 20px;
+  background: linear-gradient(to bottom, #f3eadb, #fffaf2);
 }
 
 .hero h1 {
@@ -64,6 +70,12 @@ nav a:hover {
   font-size: 15px;
 }
 
+.hero input:focus {
+  outline: none;
+  border-color: #315c45;
+  box-shadow: 0 0 5px rgba(49, 92, 69, 0.3);
+}
+
 .hero button {
   padding: 13px 22px;
   background-color: #315c45;
@@ -72,32 +84,45 @@ nav a:hover {
   border-radius: 6px;
   margin-left: 8px;
   cursor: pointer;
+  transition: background-color 0.3s ease;
 }
+
+.hero button:hover {
+  background-color: #244532;
+}
+
 
 .recipes {
   padding: 45px 50px;
   text-align: center;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 300px));
+  justify-content: center;
+  gap: 25px;
 }
+
 
 .recipes h2 {
   color: #315c45;
   font-size: 30px;
   margin-bottom: 30px;
+  grid-column: 1 / -1;
 }
 
+
 .recipe-card {
-  display: inline-flex;
+  display: flex;
   flex-direction: column;
-  vertical-align: top;
   background-color: white;
-  width: 300px;
-  height: 440px;
+  border: 1px solid #eee8dc;
+  width: 100%;
+  min-height: 440px;
   padding: 25px 20px;
-  margin: 15px;
   border-radius: 15px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.10);
   transition: transform 0.3s ease;
 }
+
 
 .recipe-card:hover {
   transform: translateY(-8px);
@@ -106,20 +131,21 @@ nav a:hover {
 
 .recipe-card h3 {
   color: #315c45;
-  margin-bottom: 15px;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e8e8e8;
   font-size: 21px;
   font-weight: bold;
 }
+
 
 .recipe-card p {
   color: #666;
   line-height: 1.7;
   font-size: 15px;
   margin-bottom: 15px;
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
 }
+
 
 
 
@@ -127,8 +153,10 @@ footer {
   background-color: #315c45;
   color: white;
   text-align: center;
-  padding: 22px;
-  margin-top: 30px;
+  padding: 25px;
+  margin-top: 40px;
+  font-size: 15px;
+  letter-spacing: 0.5px;
 }
 
 .add-recipe {
@@ -157,6 +185,13 @@ footer {
   min-height: 100px;
 }
 
+.add-recipe input:focus,
+.add-recipe textarea:focus {
+  outline: none;
+  border-color: #315c45;
+  box-shadow: 0 0 5px rgba(49, 92, 69, 0.3);
+}
+
 .add-recipe button {
   background-color: #315c45;
   color: white;
@@ -172,15 +207,25 @@ footer {
   background-color: #244532;
 }
 
+
 .recipe-card button {
-  margin: 12px 5px 0;
   padding: 9px 18px;
   border: none;
   border-radius: 5px;
   cursor: pointer;
   background-color: #315c45;
   color: white;
+  transition: background-color 0.3s ease;
 }
+
+.recipe-card button:first-of-type {
+  margin: auto 5px 0;
+}
+
+.recipe-card button:last-of-type {
+  margin: 8px 5px 0;
+}
+
 
 .recipe-card button:hover {
   background-color: #244532;
@@ -239,8 +284,7 @@ footer {
   .recipe-card {
     width: 100%;
     max-width: 320px;
-    margin: 12px auto;
-    display: flex;
+    margin: 0 auto;
   }
 
   .add-recipe {
@@ -264,8 +308,9 @@ footer {
   }
 
   .recipe-card {
-    width: 280px;
-    margin: 12px;
+    width: 100%;
+    max-width: 280px;
+    margin: 0;
   }
 
   .hero h1 {
