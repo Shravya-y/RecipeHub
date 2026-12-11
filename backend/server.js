@@ -60,6 +60,19 @@ app.put('/api/recipes/:id', async (req, res) => {
         res.status(500).json({ message: error.message })
     }
 })
+app.delete('/api/recipes/:id', async (req, res) => {
+    try {
+        const deletedRecipe = await Recipe.findByIdAndDelete(req.params.id)
+
+        if (!deletedRecipe) {
+            return res.status(404).json({ message: 'Recipe not found' })
+        }
+
+        res.json({ message: 'Recipe deleted successfully!' })
+    } catch (error) {
+        res.status(500).json({ message: error.message })
+    }
+})
 
 connectDB()
 

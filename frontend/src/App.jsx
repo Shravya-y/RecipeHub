@@ -111,12 +111,33 @@ function App() {
       alert('Could not update recipe. Please try again.')
     }
   }
-  const handleDeleteRecipe = (recipeToDelete) => {
-    const updatedRecipes = recipeList.filter(
-      (recipe) => recipe !== recipeToDelete
-    )
+  const handleDeleteRecipe = async (recipeToDelete) => {
+    try {
+      const response = await fetch(
+        `http://localhost:5000/api/recipes/${recipeToDelete._id}`,
+        {
+          method: 'DELETE'
+        }
+      )
 
-    setRecipeList(updatedRecipes)
+      const result = await response.json()
+
+      if (!response.ok) {
+        throw new Error(result.message)
+      }
+
+      setRecipeList(currentRecipes =>
+        currentRecipes.filter(
+          recipe => recipe._id !== recipeToDelete._id
+        )
+      )
+
+      alert('Recipe deleted successfully!')
+
+    } catch (error) {
+      console.log('Error deleting recipe:', error)
+      alert('Could not delete recipe. Please try again.')
+    }
   }
   return (
     <div>
